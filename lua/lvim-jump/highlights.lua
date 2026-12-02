@@ -10,42 +10,23 @@
 --
 ---@module "lvim-jump.highlights"
 
-local ok_hl, hl = pcall(require, "lvim-utils.highlight")
-local ok_dim, dim = pcall(require, "lvim-utils.dim")
+local hl = require("lvim-utils.highlight")
+local dim = require("lvim-utils.dim")
 
 local M = {}
 
 ---@type boolean one-time bind guard (setup() is idempotent)
 local bound = false
 
---- Register the highlight groups. With lvim-utils present they are a bound palette
---- factory (re-derived on theme change); without it, plain default links so the plugin
---- still renders.
+--- Register the highlight groups as a bound palette factory (re-derived on theme change).
 ---@return nil
 function M.setup()
     if bound then
         return
     end
     bound = true
-    if ok_dim then
-        -- keep every LvimJump* group crisp inside the dim backdrop namespace (see module header)
-        dim.preserve("^LvimJump", { data = true }) -- the labels are what you aim at; a veil must never mute them
-    end
-    if not ok_hl then
-        local links = {
-            LvimJumpMatch = "Search",
-            LvimJumpCurrent = "CurSearch",
-            LvimJumpLabel = "IncSearch",
-            LvimJumpPrompt = "Normal",
-            LvimJumpPromptIcon = "Special",
-            LvimJumpPromptCount = "Comment",
-        }
-        links["LvimJumpTsRange1"] = "Visual"
-        for name, target in pairs(links) do
-            vim.api.nvim_set_hl(0, name, { link = target, default = true })
-        end
-        return
-    end
+    -- keep every LvimJump* group crisp inside the dim backdrop namespace (see module header)
+    dim.preserve("^LvimJump", { data = true }) -- the labels are what you aim at; a veil must never mute them
     hl.bind(function(c)
         c = c or require("lvim-utils.colors")
         --- accent mtint toward the live bg — the shared lvim-tech tint formula

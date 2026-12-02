@@ -20,7 +20,7 @@ local highlights = require("lvim-jump.highlights")
 local remote = require("lvim-jump.remote")
 local ts = require("lvim-jump.ts")
 
-local ok_utils, utils = pcall(require, "lvim-utils.utils")
+local utils = require("lvim-utils.utils")
 
 local M = {}
 
@@ -136,15 +136,7 @@ end
 ---@param opts? LvimJumpConfig
 ---@return nil
 function M.setup(opts)
-    if ok_utils and utils.merge then
-        utils.merge(config, opts or {})
-    elseif opts then
-        -- degraded merge without lvim-utils (nested tables force-extended in place)
-        local merged = vim.tbl_deep_extend("force", config, opts)
-        for k, v in pairs(merged) do
-            config[k] = v
-        end
-    end
+    utils.merge(config, opts or {})
     highlights.setup()
     if config.char_motions.enabled then
         char.attach()

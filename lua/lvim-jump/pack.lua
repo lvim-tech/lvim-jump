@@ -3,9 +3,10 @@
 ---@module "lvim-jump.pack"
 
 return {
-    requires = {},
+    requires = {
+        "lvim-tech/lvim-utils",
+    },
     optional = {
         "lvim-tech/lvim-ts",
-        "lvim-tech/lvim-utils",
     },
 }

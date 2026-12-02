@@ -20,8 +20,8 @@ local config = require("lvim-jump.config")
 
 local api = vim.api
 
-local ok_dim, dim = pcall(require, "lvim-utils.dim")
-local ok_colors, colors = pcall(require, "lvim-utils.colors")
+local dim = require("lvim-utils.dim")
+local colors = require("lvim-utils.colors")
 
 local M = {}
 
@@ -165,7 +165,7 @@ end
 ---@param wins integer[]
 ---@return nil
 function M.dim_on(wins)
-    if not (config.dim.enabled and ok_dim and ok_colors) then
+    if not config.dim.enabled then
         return
     end
     if not dim_ns then
@@ -195,9 +195,6 @@ end
 --- Restore every window dimmed by dim_on to the exact namespace it was on before.
 ---@return nil
 function M.dim_off()
-    if not ok_dim then
-        return
-    end
     for win, prev in pairs(dimmed) do
         dim.set(win, prev)
     end
@@ -218,12 +215,10 @@ function M.prompt(pattern, count)
     -- In lvim-icons "material" mode the pointer glyph becomes its image cells, painted with the
     -- image's own group (its fg IS the image id, so LvimJumpPromptIcon must not colour those bytes).
     local icon, icon_hl = config.prompt.icon, "LvimJumpPromptIcon"
-    local ok_icons, iconlib = pcall(require, "lvim-utils.icons")
-    if ok_icons and iconlib.ui_text then
-        local t, h, img = iconlib.ui_text(icon, icon_hl)
-        if img then
-            icon, icon_hl = t, iconlib.on_bg({ image = true, hl = h }, icon_hl) or h
-        end
+    local iconlib = require("lvim-utils.icons")
+    local t, h, img = iconlib.ui_text(icon, icon_hl)
+    if img then
+        icon, icon_hl = t, iconlib.on_bg({ image = true, hl = h }, icon_hl) or h
     end
     api.nvim_echo({
         { icon, icon_hl },
