@@ -96,7 +96,7 @@ function M.check()
     if ok_utils and ok_colors and type(colors.blend) == "function" and ok_dim then
         health.ok("lvim-utils found (palette + merge + dim backdrop)")
     else
-        health.warn("lvim-utils not found — plain highlight links, no dim backdrop, tbl_deep_extend merge")
+        health.error("lvim-utils not found — required (palette, merge, dim backdrop); the plugin cannot load")
     end
 
     check_rivals(health)
@@ -119,15 +119,19 @@ function M.check()
         health.info("treesitter select disabled (ts.enabled = false)")
     end
 
-    local char = require("lvim-jump.char")
-    health.info(
-        ("mappings: jump=%s  ts=%s  remote=%s  char_motions=%s"):format(
-            tostring(config.mappings.jump),
-            tostring(config.mappings.ts),
-            tostring(config.mappings.remote),
-            char.is_attached() and "attached (f F t T ; ,)" or "detached"
+    local ok_char, char = pcall(require, "lvim-jump.char")
+    if ok_char then
+        health.info(
+            ("mappings: jump=%s  ts=%s  remote=%s  char_motions=%s"):format(
+                tostring(config.mappings.jump),
+                tostring(config.mappings.ts),
+                tostring(config.mappings.remote),
+                char.is_attached() and "attached (f F t T ; ,)" or "detached"
+            )
         )
-    )
+    else
+        health.error("lvim-jump.char failed to load: " .. tostring(char):match("^[^\n]*"))
+    end
 
     check_config(health)
 end

@@ -43,7 +43,9 @@ the `lvim-utils` palette and re-derive on every colorscheme / palette change.
 Requires Neovim >= 0.12 and [lvim-utils](https://github.com/lvim-tech/lvim-utils)
 (palette / merge / dim helpers). The treesitter select works with any attached parser;
 in the lvim-tech stack parsers are provisioned by
-[lvim-ts](https://github.com/lvim-tech/lvim-ts).
+[lvim-ts](https://github.com/lvim-tech/lvim-ts) (optional).
+
+[lvim-pack](https://github.com/lvim-tech/lvim-pack) reads the plugin's `pack.lua` and installs what it requires by itself; with `vim.pack` or any other manager, list those dependencies yourself.
 
 ### lvim-installer (recommended)
 

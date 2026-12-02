@@ -28,8 +28,8 @@ plus a modal key loop. Highlights self-theme from the lvim-utils palette and
 re-derive on every colorscheme / palette change.
 
 Requires Neovim >= 0.12 and lvim-utils. Treesitter select works with any
-buffer that has an attached parser (provisioned by lvim-ts in the lvim-tech
-stack).
+buffer that has an attached parser (provisioned by the optional lvim-ts in the
+lvim-tech stack).
 
 ==============================================================================
 2. SETUP                                                *lvim-jump-setup*
