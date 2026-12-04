@@ -116,7 +116,7 @@ count past the last occurrence fails the motion, like native), and so do
 motions while a macro is recorded or executed. In operator-pending mode the
 motion consumes a SINGLE target: a label (or the motion key / <CR> for the
 nearest) lands it and the operator applies; forward f/t operate THROUGH the
-target character, like native |df| / |dt|; a cancel aborts the operator.
+target character, like native `df` / `dt`; a cancel aborts the operator.
 After landing, `;` repeats and `,` reverses from the new position. Labels
 never use `char_motions.label_exclude` or the motion/repeat keys, so those
 keep their native meaning. Toggle at runtime with `:LvimJump char` or the
